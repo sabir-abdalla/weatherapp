@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+# Weather App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Real-time conditions and a five-day forecast for any city, with an interactive
+weather map. Built with React and Tailwind CSS on top of the OpenWeather API.
 
-## Available Scripts
+**Live demo:** https://sabir-abdalla.github.io/weatherapp/
 
-In the project directory, you can run:
+![Weather App](screenshot.jpg)
 
-### `npm start`
+## What it does
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Search any city** by name; an unknown place shows a clear error instead of an
+  empty screen.
+- **Current conditions** — temperature, description, feels-like, daily high and
+  low, humidity, wind, pressure and visibility, plus the city's local date and
+  time (the API timezone offset is applied, not the visitor's clock).
+- **Extended forecast** — the free OpenWeather three-hour forecast is grouped into
+  per-day highs and lows with the icon closest to midday, and can be switched to
+  an hourly view.
+- **Interactive map** — a Leaflet map centred on the searched city with an
+  OpenStreetMap base layer, OpenWeather cloud and precipitation overlays, and a
+  marker labelled with the city.
+- **Day/night artwork** chosen from the weather icon code, a responsive layout and
+  metric units throughout.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech stack
 
-### `npm test`
+| Area | Tools |
+|---|---|
+| Interface | React 18 (Create React App, `react-scripts` 5) |
+| Styling | Tailwind CSS 3 with custom SVG/PNG weather artwork |
+| Data | OpenWeather API — current weather and 3-hour forecast — via Axios |
+| Map | Leaflet and `react-leaflet`, OpenStreetMap tiles, OpenWeather overlay tiles |
+| Dates | `date-fns`, with the city timezone applied |
+| Icons | `react-icons` |
+| Deployment | `gh-pages` publishing to GitHub Pages |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run locally
 
-### `npm run build`
+Requires Node 18+ and a free [OpenWeather API key](https://openweathermap.org/api).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+echo "REACT_APP_OPEN_WEATHER_API=your_api_key_here" > .env
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Open http://localhost:3000. `npm run deploy` publishes a production build to
+GitHub Pages.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The key is read from `REACT_APP_OPEN_WEATHER_API` at build time and `.env` is
+gitignored, so no credentials are committed. The live build has its own key baked
+in when it is deployed.
