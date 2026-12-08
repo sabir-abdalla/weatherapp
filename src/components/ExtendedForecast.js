@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
-import { weatherIcon } from './WeatherIcons.js'; // Import icons
+import { weatherIcon } from './WeatherIcons.js'; 
 
-// Turn a unix timestamp (seconds) into a Date shifted to the city's local time.
-// Read the result with timeZone: 'UTC' so the shift isn't applied twice.
 const toCityDate = (dt, timezone) => new Date((dt + timezone) * 1000);
 
 // Group the 3-hour entries into one summary per day
@@ -52,7 +50,6 @@ const ExtendedForecast = ({ forecast = [], timezone = 0 }) => {
             )}
 
             {forecastView === 'daily' ? (
-                // Daily
                 <div className='flex overflow-x-auto justify-between gap-3 mt-4 forecast'>
                     {daily.map((day) => {
                         const icon = weatherIcon[day.best.weather[0].icon] || weatherIcon.default;
@@ -67,7 +64,6 @@ const ExtendedForecast = ({ forecast = [], timezone = 0 }) => {
                     })}
                 </div>
             ) : (
-                // Hourly (every 3 hours)
                 <div className='flex overflow-x-scroll justify-between gap-3 mt-4 forecast' style={{ overflowX: 'auto' }}>
                     {forecast.map((v, i) => {
                         const d = toCityDate(v.dt, timezone);
