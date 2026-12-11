@@ -1,7 +1,7 @@
 # Weather App
 
 Real-time conditions and a five-day forecast for any city, with an interactive
-weather map. Built with React and Tailwind CSS on top of the OpenWeather API.
+weather map. Built with React and Tailwind CSS on top of the OpenWeather API
 
 **Live demo:** https://sabir-abdalla.github.io/weatherapp/
 
