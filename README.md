@@ -11,13 +11,13 @@ weather map. Built with React and Tailwind CSS on top of the OpenWeather API
 
 - **Search any city** by name; an unknown place shows a clear error instead of an
   empty screen.
-- **Current conditions** — temperature, description, feels-like, daily high and
+- **Current conditions**: temperature, description, feels-like, daily high and
   low, humidity, wind, pressure and visibility, plus the city's local date and
   time (the API timezone offset is applied, not the visitor's clock).
-- **Extended forecast** — the free OpenWeather three-hour forecast is grouped into
+- **Extended forecast**: the free OpenWeather three-hour forecast is grouped into
   per-day highs and lows with the icon closest to midday, and can be switched to
   an hourly view.
-- **Interactive map** — a Leaflet map centred on the searched city with an
+- **Interactive map**: a Leaflet map centred on the searched city with an
   OpenStreetMap base layer, OpenWeather cloud and precipitation overlays, and a
   marker labelled with the city.
 - **Day/night artwork** chosen from the weather icon code, a responsive layout and
